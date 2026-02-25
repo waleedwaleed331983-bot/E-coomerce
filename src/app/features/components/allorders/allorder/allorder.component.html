@@ -1,0 +1,41 @@
+<section class="w-3/4 mx-auto mt-20 mb-10">
+    <h1 class="mt-10 text-center mb-5 text-green-600 text-4xl font-medium">{{"Your AllOrders Page"|translate}}</h1>
+    <ul class="flex flex-col items-center justify-center">
+        @for(item of response() ; track $index){
+        <li class="py-4 sm:py-4  border-1 mb-1 border-black pe-5 rounded">
+            <div class="flex items-center gap-2 p-4">
+
+                <div class="flex mx-auto">
+                    <div class="flex flex-col items-center justify-center mx-2 border-2 border-r-black p-2">
+                        <p class="mb-2">{{"Total Order Price"|translate}} : {{item.totalOrderPrice}}</p>
+                        <p class="mb-2">{{"Shipping Price"|translate}} : {{item.shippingPrice}}</p>
+                        <p>{{"Tax Price"|translate}} : {{item.taxPrice}}</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center mx-2 border-2 border-r-black p-2">
+                        <p class="mb-2">{{"Is Paid"|translate}} : {{item.isPaid}}</p>
+                        <p class="mb-2">{{"Is Delivered"|translate}} : {{item.isDelivered}}</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center mx-2 border-2 border-black  p-2">
+                        <p>{{"Created At"|translate}} : {{item.createdAt}}</p>
+                        <p>{{"Updated At"|translate}} : {{item.updatedAt}}</p>
+                    </div>
+                </div>
+
+
+
+            </div>
+            <h1 class="text-center text-green-600 my-3 font-lg">{{"cartItems"|translate}}</h1>
+            <div class="flex flex-wrap gap-2 items-center justify-center">
+
+                @for(p of item.cartItems ; track p._id){
+
+                <div class="w-full md:w-1/2 lg:w-1/4 rounded border-1 border-black ">
+                    <img [src]="p.product.imageCover" class="w-full object-cover" [alt]="p.product.title">
+                </div>
+                }
+            </div>
+
+        </li>
+        }
+    </ul>
+</section>

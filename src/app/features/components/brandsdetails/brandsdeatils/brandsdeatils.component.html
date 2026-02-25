@@ -1,0 +1,14 @@
+<section
+    class="text-center flex  my-20 flex-col items-center  bg-neutral-primary-soft justify-between shadow-xs md:flex-row  md:flex-row ">
+    <div class="md:w-1/4 rounded-base flex flex-col items-center  md:w-80 mb-4 md:mb-0">
+        <img class="hero object-cover " [src]="brand().image" [alt]="brand().name">
+
+    </div>
+    <div class="flex flex-col md:w-3/4 justify-between md:p-4 leading-normal">
+        <h2 class="mb-2 text-3xl mb-2.5  font-bold tracking-tight text-heading">{{brand().name}} Brand</h2>
+        <div class="flex justify-between items-center my-5">
+            <p>{{brand().createdAt}}</p>
+            <p>{{brand().updatedAt}}</p>
+        </div>
+    </div>
+</section>

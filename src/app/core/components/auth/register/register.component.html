@@ -1,0 +1,111 @@
+<section class="w-3/4 mx-auto mt-20 mb-5">
+    <h1 class="text-green-600 text-xl font-meduim my-5">{{"Register Now"|translate}} :</h1>
+
+    @if(errMsg()){
+    <div class="p-2 text-md text-center text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+        <p>{{errMsg()}}</p>
+    </div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="submitRegisterForm() " class="pb-5">
+        <div class="mb-3">
+            <label for="name" class="block mb-1 text-sm font-medium text-heading">{{"name"|translate}} :</label>
+            <input formControlName="name" type="text" id="name"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:border-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+
+            @if(registerForm.get('name')?.errors && registerForm.get('name')?.touched){
+            <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                <div class="p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                    @if(registerForm.get('name')?.errors?.['required']){
+                    <p>name is required:</p>
+                    }
+                    @else if(registerForm.get('name')?.errors?.['minlength']){
+                    <p>minliength is 3 letters</p>
+                    }
+                    @else if(registerForm.get('name')?.errors?.['maxlength']) {
+                    <p>maxlength is 20 letters</p>
+                    }
+                </div>
+            </div>
+            }
+
+
+        </div>
+        <div class="mb-3">
+            <label for="email" class="block mb-1 text-sm font-medium text-heading">{{"email"|translate}} :</label>
+            <input formControlName="email" email type="email" id="email"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:border-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+
+            @if(registerForm.get('email')?.errors && registerForm.get('email')?.touched){
+            <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                @if(registerForm.get('email')?.errors?.['required']){
+                <p>email is required</p>
+                }
+                @else if(registerForm.get('email')?.errors?.['email']){
+                <p>email is invalid</p>
+                }
+            </div>
+            }
+
+        </div>
+        <div class="mb-3">
+            <label for="password" class="block mb-1 text-sm font-medium text-heading">{{"password"|translate}} :</label>
+            <input formControlName="password" type="password" id="password"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:border-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+
+            @if(registerForm.get('password')?.errors && registerForm.get('password')?.touched){
+            <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                @if(registerForm.get('password')?.errors?.['required']){
+                <p>password is required</p>
+                }
+                @else if(registerForm.get('password')?.errors?.['pattern']){
+                <p>password should be started with a capital letter , and 7 to 10 onther characters</p>
+                }
+
+            </div>
+            }
+
+        </div>
+        <div class="mb-3">
+            <label for="rePassword" class="block mb-1 text-sm font-medium text-heading">{{"rePassword"|translate}} :</label>
+            <input formControlName="rePassword" type="password" id="rePassword"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:border-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+            @if(registerForm.get('rePassword')?.errors && registerForm.get('rePassword')?.touched){
+            <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                @if(registerForm.get('rePassword')?.errors?.['required']){
+                <p>rePassword is required</p>
+                }
+
+
+            </div>
+            }
+        </div>
+        <div class="mb-3">
+            <label for="phone" class="block mb-1 text-sm font-medium text-heading">{{"phone"|translate}} :</label>
+            <input formControlName="phone" type="tel" id="phone"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:border-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+            @if(registerForm.get('phone')?.errors && registerForm.get('phone')?.touched){
+            <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                @if(registerForm.get('phone')?.errors?.['required']){
+                <p>phone is required</p>
+                }
+                @else if(registerForm.get('phone')?.errors?.['pattern']){
+                <p>phone should be started with [01]then[125]then onther 8 numbers</p>
+                }
+
+            </div>
+            }
+        </div>
+
+        <button [disabled]="registerForm.invalid" class="btn-main my-5 px-3 block ms-auto">
+            @if(isLoading()){
+            <span><i class="fa-solid fa-spinner fa-spin"></i></span>
+            }
+            @else{
+            <span>{{"Register"|translate}}</span>
+            }
+        </button>
+
+    </form>
+
+</section>

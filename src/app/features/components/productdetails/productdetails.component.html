@@ -1,0 +1,22 @@
+<section
+    class="text-center flex  my-20 flex-col items-center  bg-neutral-primary-soft justify-between shadow-xs md:flex-row  md:flex-row ">
+    <div class="md:w-1/4 rounded-base flex flex-col items-center  md:w-80 mb-4 md:mb-0">
+        <img class="hero object-cover " [src]="product().imageCover" [alt]="product().title">
+       
+    </div>
+    <div class="flex flex-col md:w-3/4 justify-between md:p-4 leading-normal">
+        <h2 class="mb-2 text-3xl mb-2.5  font-bold tracking-tight text-heading">{{product().title}} </h2>
+        <p class="mb-6 text-body">{{product().description}}.</p>
+        <span class="mb-3 text-lg text-green-700">{{product().category.name}}</span>
+        <div class="flex justify-between items-center mb-5">
+            <span>{{product().price}}{{"EGP"|translate}}</span>
+            <span><i class="fas fa-star text-yellow-500"></i>{{product().ratingsAverage}}</span>
+        </div>
+        <button type="button" class="btn-main w-full text-center duration-300 cursor-pointer" (click)="addProductToCarrt(product().id)">
+            +{{"Add to cart"|translate}}
+        </button>
+
+    </div>
+
+
+</section>

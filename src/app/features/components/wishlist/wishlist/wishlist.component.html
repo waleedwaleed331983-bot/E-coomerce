@@ -1,0 +1,33 @@
+<section class="w-29/30 mx-auto mt-20 mb-10 p-6 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
+    <div class="flex items-center justify-between mb-4">
+        <div>
+            <h1 class="text-4xl mb-3  font-medium text-heading">{{"My WishList"|translate}}</h1>
+        </div>
+        
+    </div>
+    <div class="flow-root">
+        <ul role="list" class="divide-y divide-default">
+            @for(item of wishList() ; track item._id){
+            <li class="py-4 sm:py-4  border-1 mb-1 border-black pe-5 rounded flex  items-center">
+                <div class="flex items-center gap-2">
+                    <div class="shrink-0">
+                        <img class="w-30 h-30 object-cover mx-8" [src]="item.imageCover" [alt]="item.title">
+                    </div>
+                </div>
+                <div class="flex-1 min-w-0 ms-2 place-content-evenly">
+                    <h2 class="font-medium text-heading truncate">
+                        {{item.title}}
+                    </h2>
+                    <p class="text-lg my-3 text-green-600 truncate">
+                        {{"Price"|translate}}: {{item.price}} {{"EGP"|translate}}
+                    </p>
+                    <button (click)="removeProductFromWishList(item._id)" class="cursor-pointer btn-main px-2 py-2">
+                        <i class="fas fa-trash "></i>{{"Remove"|translate}}
+                    </button>
+                </div>
+
+            </li>
+            }
+        </ul>
+    </div>
+</section>

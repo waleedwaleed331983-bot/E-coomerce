@@ -1,0 +1,12 @@
+<section class="my-5 border-b-green-700">
+        <h2 class="text-green-700 font-2xl text-5xl text-center my-12">{{"Popular categories in our stories ."|translate}}</h2>
+    <owl-carousel-o [options]="customOptions">
+        @for (slide of categoryList(); track slide._id) {
+        <ng-template carouselSlide [id]="slide._id">
+            <img [src]="slide.image" [alt]="slide.name" class="h-[150px] object-cover" [title]="slide.name">
+            <h2>{{ slide.name }}</h2>
+        </ng-template>
+        }
+
+    </owl-carousel-o>
+</section>

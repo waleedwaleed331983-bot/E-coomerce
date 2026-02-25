@@ -1,0 +1,76 @@
+<section class="w-full md:w-3/4 mx-auto my-20">
+    <h1 class="text-green-600 font-medium text-3xl my-6">{{"Shipping Address"|translate}} : </h1>
+    <form [formGroup]="shippingAddressForm">
+        <div class="relative h-10 w-full mb-6 min-w-[200px]">
+            <input formControlName="details"
+                class="peer h-full w-full rounded-[7px] border border-green-500 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-green-500 placeholder-shown:border-t-green-500 focus:border-2 focus:border-green-500 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50"
+                placeholder=" " />
+            @if(shippingAddressForm.get('details')?.errors && shippingAddressForm.get('details')?.touched){
+            <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                <div class="text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                    @if(shippingAddressForm.get('details')?.errors?.['required']){
+                    <p>{{"details is required"|translate}}</p>
+                    }
+                    @else if(shippingAddressForm.get('details')?.errors?.['minlength']){
+                    <p>{{"minliength is 10 letters"|translate}}</p>
+                    }
+                </div>
+            </div>
+            }
+            <label
+                class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-green-500 transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-tl-md before:border-t before:border-l before:border-green-500 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-tr-md after:border-t after:border-r after:border-green-500 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-green-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-green-500 peer-focus:before:border-t-2 peer-focus:before:border-l-2 peer-focus:before:border-green-500 peer-focus:after:border-t-2 peer-focus:after:border-r-2 peer-focus:after:border-green-500 peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-500">
+                {{"Details"|translate}}
+            </label>
+
+        </div>
+        <div class="relative h-10 w-full mb-6 min-w-[200px]">
+            <input formControlName="phone"
+                class="peer h-full w-full rounded-[7px] border border-green-500 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-green-500 placeholder-shown:border-t-green-500 focus:border-2 focus:border-green-500 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50"
+                placeholder=" " />
+            @if(shippingAddressForm.get('phone')?.errors && shippingAddressForm.get('phone')?.touched){
+            <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                <div class="text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                    @if(shippingAddressForm.get('phone')?.errors?.['required']){
+                    <p>{{"phone is required"|translate}}</p>
+                    }
+                    @else if(shippingAddressForm.get('phone')?.errors?.['pattern']){
+                    <p>{{"phone number should be started with 01[0,1,2,5] then 8 numbers"|translate}}</p>
+                    }
+                </div>
+            </div>
+            }
+            <label
+                class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-green-500 transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-tl-md before:border-t before:border-l before:border-green-500 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-tr-md after:border-t after:border-r after:border-green-500 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-green-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-green-500 peer-focus:before:border-t-2 peer-focus:before:border-l-2 peer-focus:before:border-green-500 peer-focus:after:border-t-2 peer-focus:after:border-r-2 peer-focus:after:border-green-500 peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-500">
+                {{"Phone"|translate}}
+            </label>
+        </div>
+        <div class="relative h-10 w-full mb-6 min-w-[200px]">
+            <input formControlName="city"
+                class="peer h-full w-full rounded-[7px] border border-green-500 border-t-transparent bg-transparent px-3 py-2.5 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-green-500 placeholder-shown:border-t-green-500 focus:border-2 focus:border-green-500 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50"
+                placeholder=" " />
+            @if(shippingAddressForm.get('city')?.errors && shippingAddressForm.get('city')?.touched){
+            <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                <div class="text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                    @if(shippingAddressForm.get('city')?.errors?.['required']){
+                    <p>{{"city is required"|translate}}</p>
+                    }
+                    @else if(shippingAddressForm.get('city')?.errors?.['minlength']){
+                    <p>{{"minLength is 4 letters"|translate}}</p>
+                    }
+                </div>
+            </div>
+            }
+            <label
+                class="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-green-500 transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-tl-md before:border-t before:border-l before:border-green-500 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-tr-md after:border-t after:border-r after:border-green-500 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[3.75] peer-placeholder-shown:text-green-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-green-500 peer-focus:before:border-t-2 peer-focus:before:border-l-2 peer-focus:before:border-green-500 peer-focus:after:border-t-2 peer-focus:after:border-r-2 peer-focus:after:border-green-500 peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-500">
+                {{"City"|translate}}
+            </label>
+
+        </div>
+        <div class="flex gap-2 justify-end">
+            <button (click)="submitShippingAddressForm()"
+                class="btn-main my-6 px-3 cursor-pointer">{{"Cash"|translate}}</button>
+            <button (click)="submitShippingAddressFormOnline()"
+                class="btn-main my-6 px-3 cursor-pointer">{{"Online"|translate}}</button>
+        </div>
+    </form>
+</section>
